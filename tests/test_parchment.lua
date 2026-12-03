@@ -23,6 +23,8 @@ local function region()
   function r:GetStatusBarColor() return unpack(self.color) end
   function r:SetTextColor(...) self.text = { ... } end
   function r:SetShadowColor(...) self.shadow = { ... } end
+  function r:GetTextColor() return unpack(self.text or {1,1,1,1}) end
+  function r:GetShadowColor() return unpack(self.shadow or {0,0,0,1}) end
   function r:SetBackdrop(b) self.backdrop = b end
   function r:SetBackdropColor() end
   function r:SetBackdropBorderColor() end
@@ -46,4 +48,10 @@ st.BarStopped(bar)
 M.check(not bar.candyBarBackdrop.shown, "backdrop hidden when the bar stops")
 M.check(select(4, bar.candyBarBar:GetStatusBarColor()) == 1 and select(4, bar.candyBarBackground:GetVertexColor()) == 1, "colours restored")
 M.check(bar:Get("parchmentbars:fill") == nil, "bar data cleaned")
+M.check(bar.candyBarLabel:GetTextColor() == 1 and bar.candyBarDuration:GetTextColor() == 1, "release restores original text color")
+M.check(bar.candyBarLabel:GetShadowColor() == 0 and bar.candyBarDuration:GetShadowColor() == 0, "release restores original shadow color")
+st.ApplyStyle(bar)
+st.ApplyStyle(bar)
+st.BarStopped(bar)
+M.check(select(4, bar.candyBarBar:GetStatusBarColor()) == 1 and select(4, bar.candyBarBackground:GetVertexColor()) == 1, "repeated ApplyStyle preserves original host color")
 M.done("ParchmentBars")

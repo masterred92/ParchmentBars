@@ -12,6 +12,8 @@ local FILL_ALPHA = 0.6
 local backdrop = { bgFile = PARCHMENT, edgeFile = BORDER, tile = true, tileSize = 64, edgeSize = 10,
   insets = { left = 2, right = 2, top = 2, bottom = 2 } }
 
+local fontRegions = { "candyBarLabel", "candyBarDuration" }
+
 local function apply(bar)
   local bd = bar.candyBarBackdrop
   if bd and bd.SetBackdrop then
@@ -25,17 +27,20 @@ local function apply(bar)
   end
   local bg = bar.candyBarBackground
   if bg then
-    bar:Set("parchmentbars:bg", { bg:GetVertexColor() })
+    if not bar:Get("parchmentbars:bg") then bar:Set("parchmentbars:bg", { bg:GetVertexColor() }) end
     bg:SetVertexColor(1, 1, 1, 0) -- let the parchment show through the empty part of the bar
   end
   local sb = bar.candyBarBar
   if sb then
     local r, g, b, a = sb:GetStatusBarColor()
-    bar:Set("parchmentbars:fill", { r, g, b, a })
+    if not bar:Get("parchmentbars:fill") then bar:Set("parchmentbars:fill", { r, g, b, a }) end
     sb:SetStatusBarColor(r, g, b, FILL_ALPHA)
   end
-  for _, fs in ipairs({ bar.candyBarLabel, bar.candyBarDuration }) do
+  for _, field in ipairs(fontRegions) do
+    local fs = bar[field]
     if fs then
+      local key = "parchmentbars:" .. field
+      if not bar:Get(key) then bar:Set(key, { text = { fs:GetTextColor() }, shadow = { fs:GetShadowColor() } }) end
       fs:SetTextColor(INK[1], INK[2], INK[3], 1)
       fs:SetShadowColor(1, 0.95, 0.8, 0.35)
     end
@@ -50,6 +55,16 @@ local function stopped(bar)
   if fill and bar.candyBarBar then bar.candyBarBar:SetStatusBarColor(fill[1], fill[2], fill[3], fill[4]) end
   bar:Set("parchmentbars:bg", nil)
   bar:Set("parchmentbars:fill", nil)
+  for _, field in ipairs(fontRegions) do
+    local key = "parchmentbars:" .. field
+    local colors = bar:Get(key)
+    local fs = bar[field]
+    if colors and fs then
+      fs:SetTextColor(unpack(colors.text))
+      fs:SetShadowColor(unpack(colors.shadow))
+    end
+    bar:Set(key, nil)
+  end
 end
 
 ns.style = {

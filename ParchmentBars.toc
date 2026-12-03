@@ -2,7 +2,7 @@
 ## Title: Parchment Bars
 ## Notes: An "Old Parchment" bar style for BigWigs, made only from textures already in the game.
 ## Author: Kenny
-## Version: 1.0.0
+## Version: 1.0.1
 ## OptionalDeps: BigWigs
 ## X-License: MIT
 ## IconTexture: Interface\AddOns\ParchmentBars\media\icon
