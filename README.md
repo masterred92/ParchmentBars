@@ -24,7 +24,7 @@ BigWigs timers, on paper. **Parchment Bars** adds an **Old Parchment** style to 
 **Needs:** Required for anything to show: [BigWigs](https://www.curseforge.com/wow/addons/big-wigs).
 
 ## Download
-- **CurseForge:** link coming as soon as the project is live. Author: [MasterRed92](https://www.curseforge.com/members/masterred92/projects).
+- **CurseForge:** https://www.curseforge.com/wow/addons/parchment-bars. Author: [MasterRed92](https://www.curseforge.com/members/masterred/projects).
 - **Wago Addons:** link coming as soon as the project is live.
 - **GitHub:** [Releases](https://github.com/masterred92/ParchmentBars/releases) · [Issues](https://github.com/masterred92/ParchmentBars/issues)
 - **More by Kenny:** [BRBoss](https://github.com/masterred92/BRBoss) · [GruntCount](https://github.com/masterred92/GruntCount) · [all WoW: Forever addons](https://github.com/masterred92/wow-forever-addons)
